@@ -1,0 +1,33 @@
+{
+    "amount_curtailed_for": 364466.8934718802,
+    "avg": 3.925845950699938e-06,
+    "forecast_generation_time": 238.2710713148117,
+    "forecasts_nb_fail": 0,
+    "forecasts_t0_errors": {},
+    "generation_time": 476.25339252501726,
+    "info": [
+        "avg, percent_95, percent_99, max: this 'quality' is the difference between the DC solver and the AC solver. This is the number of MW that will differ from the grid2op observation compared to the generated data by chronix2grid.",
+        "total_load, total_gen: total amount of energy consumed / produced for the generated scenario.",
+        "losses_mwh: total amount of losses for the scenario (in energy)",
+        "losses_avg: average (per step) of the loss (avg[loss_this_step / total_generation_this_step])",
+        "wind_curtailed_opf: total (in energy) wind power curtailed by the OPF",
+        "wind_curtailed_losses: total (in energy) wind power curtailed by the loss",
+        "solar_curtailed_opf: total (in energy) solar power curtailed by the OPF",
+        "iter_num: number of iteration of the loss algorithm",
+        "generation_time: total time spent to generate these data (in seconds)",
+        "saving_time: total time spent to save the generated data (in seconds), this excludes the metadata saving time",
+        "amount_curtailed_for: sum of all the power that has been curtailed for the forecasts"
+    ],
+    "iter_num": 4,
+    "losses_avg": 0.022823191518922294,
+    "losses_mwh": 14245.301009528726,
+    "max": 0.004505157470703125,
+    "percent_95": 0.0,
+    "percent_99": 0.00011444091796875,
+    "saving_time": 14.076302900910378,
+    "solar_curtailed_opf": 3.0534807592630386e-05,
+    "total_gen": 620293.2083333333,
+    "total_load": 606047.9073238046,
+    "wind_curtailed_losses": 0.009534166660159826,
+    "wind_curtailed_opf": -1.073784854573508e-05
+}

@@ -15,10 +15,9 @@ make preflight          # five do-nothing steps on the bundled dev grid
 
 ## Battery data
 
-The evaluation battery (15 weekly scenarios, ~95 MB) is **not** in this repo.
-Download the battery archive from the course page and unpack it so that
-`data/battery/chronics/…` exists here. `make preflight` works without it;
-rung checks R0 and above need it.
+The evaluation battery (15 weekly scenarios) ships in this repo under
+`data/battery/` — already in your clone, nothing to download. Run
+`make preflight` first; rung checks R0 and above use the battery.
 
 ## How to work here
 

@@ -1,0 +1,40 @@
+{
+    "amount_curtailed_for": 493449.23332815326,
+    "avg": 2.641451321064677e-05,
+    "forecast_generation_time": 244.77463348209858,
+    "forecasts_nb_fail": 6,
+    "forecasts_t0_errors": {
+        "435": "cvxpy failed to find a solution for t0 435, error Solver 'OSQP' failed. Try another solver, or solve with verbose=True for more information.",
+        "459": "cvxpy failed to find a solution for t0 459, error Solver 'OSQP' failed. Try another solver, or solve with verbose=True for more information.",
+        "629": "cvxpy failed to find a solution for t0 629 and returned an infinite cost",
+        "631": "cvxpy failed to find a solution for t0 631, error Solver 'OSQP' failed. Try another solver, or solve with verbose=True for more information.",
+        "632": "cvxpy failed to find a solution for t0 632 and returned an infinite cost",
+        "719": "cvxpy failed to find a solution for t0 719, error Solver 'OSQP' failed. Try another solver, or solve with verbose=True for more information."
+    },
+    "generation_time": 469.59224423766136,
+    "info": [
+        "avg, percent_95, percent_99, max: this 'quality' is the difference between the DC solver and the AC solver. This is the number of MW that will differ from the grid2op observation compared to the generated data by chronix2grid.",
+        "total_load, total_gen: total amount of energy consumed / produced for the generated scenario.",
+        "losses_mwh: total amount of losses for the scenario (in energy)",
+        "losses_avg: average (per step) of the loss (avg[loss_this_step / total_generation_this_step])",
+        "wind_curtailed_opf: total (in energy) wind power curtailed by the OPF",
+        "wind_curtailed_losses: total (in energy) wind power curtailed by the loss",
+        "solar_curtailed_opf: total (in energy) solar power curtailed by the OPF",
+        "iter_num: number of iteration of the loss algorithm",
+        "generation_time: total time spent to generate these data (in seconds)",
+        "saving_time: total time spent to save the generated data (in seconds), this excludes the metadata saving time",
+        "amount_curtailed_for: sum of all the power that has been curtailed for the forecasts"
+    ],
+    "iter_num": 3,
+    "losses_avg": 0.0235100943366012,
+    "losses_mwh": 14646.839437171971,
+    "max": 0.02989959716796875,
+    "percent_95": 0.0,
+    "percent_99": 0.00032806396484375,
+    "saving_time": 19.117922760546207,
+    "solar_curtailed_opf": -9.30667738430202e-06,
+    "total_gen": 622777.5833333333,
+    "total_load": 608130.7438961613,
+    "wind_curtailed_losses": 0.00922583332673336,
+    "wind_curtailed_opf": 2.9348457852999367e-05
+}
