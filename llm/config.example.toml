@@ -1,0 +1,4 @@
+# The lab endpoint is unverified. Fill in runtime settings locally; never put the key here.
+base_url = ""
+model = ""
+auth_env = ""

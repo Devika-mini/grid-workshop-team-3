@@ -1,0 +1,17 @@
+{
+  "team": "golden",
+  "rung": "single",
+  "strategy": "SingleAgentRunner",
+  "agent_ids": [
+    "do_nothing"
+  ],
+  "battery_id": "dev",
+  "manifest_digest": "6f225f251f6f88b1e9df09f3e0c12e2e990076fd87ed8f1a80b82d9ec159e046",
+  "prediction_digest": "8f3f29b1c47550e752ca2e1fc9de0658143bd076e37cd417ec5e460644ac0971",
+  "mean": 0.0,
+  "worst": 0.0,
+  "per_scenario": {
+    "2035-01-15_8": 0.0
+  },
+  "created_at": "2026-11-26T08:55:56Z"
+}

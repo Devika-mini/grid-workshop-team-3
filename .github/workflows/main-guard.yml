@@ -1,0 +1,22 @@
+name: main-guard
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write   # to restore main after a violation
+  issues: write     # to report violations on the guard issue
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Guard main against direct/force pushes
+        run: bash checks/main-guard.sh
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+          ACTOR: ${{ github.actor }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}

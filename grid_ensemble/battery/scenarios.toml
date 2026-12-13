@@ -1,0 +1,29 @@
+# Scenario selection for the workshop battery. Written by `build_battery.py --select`.
+# Rule: the source ids in natural order (date, then numeric index), the first
+# `skip_first` dropped, then `dev`, then `full`. The two sets are disjoint.
+
+skip_first = 40
+
+[dev]
+scenarios = [
+    "2035-01-15_8",
+    "2035-01-15_9",
+    "2035-01-15_10",
+]
+
+
+[full]
+scenarios = [
+    "2035-01-15_11",
+    "2035-01-15_12",
+    "2035-01-15_13",
+    "2035-01-15_14",
+    "2035-01-15_15",
+    "2035-01-22_0",
+    "2035-01-22_1",
+    "2035-01-22_2",
+    "2035-01-22_3",
+    "2035-01-22_4",
+    "2035-01-22_5",
+    "2035-01-22_6",
+]

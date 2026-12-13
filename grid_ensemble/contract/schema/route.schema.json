@@ -1,0 +1,48 @@
+{
+  "additionalProperties": false,
+  "description": "The controller measured grid stress and chose a gate.",
+  "properties": {
+    "gate": {
+      "title": "Gate",
+      "type": "string"
+    },
+    "kind": {
+      "const": "route",
+      "title": "Kind",
+      "type": "string"
+    },
+    "regime": {
+      "title": "Regime",
+      "type": "string"
+    },
+    "rho_max": {
+      "title": "Rho Max",
+      "type": "number"
+    },
+    "scenario": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Scenario"
+    },
+    "step": {
+      "title": "Step",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "step",
+    "kind",
+    "regime",
+    "rho_max",
+    "gate"
+  ],
+  "title": "route",
+  "type": "object"
+}

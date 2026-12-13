@@ -1,0 +1,65 @@
+{
+  "additionalProperties": false,
+  "description": "The controller asked an LLM arbiter for a choice.",
+  "properties": {
+    "choice": {
+      "title": "Choice",
+      "type": "string"
+    },
+    "kind": {
+      "const": "llm_call",
+      "title": "Kind",
+      "type": "string"
+    },
+    "latency_ms": {
+      "title": "Latency Ms",
+      "type": "integer"
+    },
+    "prompt_digest": {
+      "title": "Prompt Digest",
+      "type": "string"
+    },
+    "scenario": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Scenario"
+    },
+    "step": {
+      "title": "Step",
+      "type": "integer"
+    },
+    "tokens": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Tokens"
+    },
+    "valid": {
+      "title": "Valid",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "step",
+    "kind",
+    "prompt_digest",
+    "latency_ms",
+    "tokens",
+    "choice",
+    "valid"
+  ],
+  "title": "llm_call",
+  "type": "object"
+}

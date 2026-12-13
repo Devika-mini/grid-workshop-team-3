@@ -1,0 +1,13 @@
+# Limits of one scored run. Read by grid_ensemble/eval/limits.py.
+
+# `obs.simulate` calls allowed in one step; a further `Context.verify` call raises.
+simulate_per_step = 8
+
+# LLM calls allowed in one episode.
+llm_per_episode = 20
+
+# Wall time allowed for one scenario, in seconds; a run that hits it scores -100.
+timeout_s = 600
+
+# Steps played per scenario: "all", or a number that cuts the scenario short.
+max_steps = "all"

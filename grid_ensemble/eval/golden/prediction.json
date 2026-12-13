@@ -1,0 +1,10 @@
+{
+  "team": "golden",
+  "rung": "single",
+  "battery": "dev",
+  "predicted_mean": 0.0,
+  "predicted_worst": 0.0,
+  "note": "Golden preflight: SingleAgentRunner with the do-nothing agent, first dev scenario, 20 steps.",
+  "manifest_digest": "6f225f251f6f88b1e9df09f3e0c12e2e990076fd87ed8f1a80b82d9ec159e046",
+  "created_at": "2026-11-25T23:24:27Z"
+}

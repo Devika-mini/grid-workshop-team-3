@@ -1,0 +1,72 @@
+{
+  "additionalProperties": false,
+  "description": "An agent offered an action; only its identity and digest are recorded.",
+  "properties": {
+    "action_digest": {
+      "title": "Action Digest",
+      "type": "string"
+    },
+    "agent_id": {
+      "title": "Agent Id",
+      "type": "string"
+    },
+    "confidence": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Confidence"
+    },
+    "kind": {
+      "const": "propose",
+      "title": "Kind",
+      "type": "string"
+    },
+    "proposal_id": {
+      "title": "Proposal Id",
+      "type": "string"
+    },
+    "rationale": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Rationale"
+    },
+    "scenario": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Scenario"
+    },
+    "step": {
+      "title": "Step",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "step",
+    "kind",
+    "agent_id",
+    "confidence",
+    "rationale",
+    "proposal_id",
+    "action_digest"
+  ],
+  "title": "propose",
+  "type": "object"
+}

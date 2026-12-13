@@ -1,0 +1,60 @@
+{
+  "additionalProperties": false,
+  "description": "The controller sent one action to the grid; the last event of its step.",
+  "properties": {
+    "action_digest": {
+      "title": "Action Digest",
+      "type": "string"
+    },
+    "agent_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Agent Id"
+    },
+    "arbitrator": {
+      "title": "Arbitrator",
+      "type": "string"
+    },
+    "kind": {
+      "const": "commit",
+      "title": "Kind",
+      "type": "string"
+    },
+    "proposal_id": {
+      "title": "Proposal Id",
+      "type": "string"
+    },
+    "scenario": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Scenario"
+    },
+    "step": {
+      "title": "Step",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "step",
+    "kind",
+    "agent_id",
+    "arbitrator",
+    "proposal_id",
+    "action_digest"
+  ],
+  "title": "commit",
+  "type": "object"
+}

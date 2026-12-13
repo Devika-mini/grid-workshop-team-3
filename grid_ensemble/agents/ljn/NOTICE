@@ -1,0 +1,46 @@
+Vendored from https://github.com/lajavaness/l2rpn-2023-ljn-agent
+Commit: ca0637eab9f098be7f206ed0e46a3900cd4deec0
+Licence: Mozilla Public License 2.0 (LICENSE, AUTHORS.txt). Licence headers kept.
+
+The winning agent of the L2RPN Ile-de-France 2023 competition. Vendored so the
+workshop runs without the `l2rpn_baselines` package.
+
+Copied unchanged: LJNAgent.py, utils.py, assets/, models/, gym_assets/, LICENSE,
+AUTHORS.txt. Copied with the changes listed below: __init__.py, make_agent.py,
+modules/base_module.py, modules/convex_optim.py, modules/topology_nn_policy.py.
+
+Changes made to the vendored code:
+
+1. __init__.py: replaced the `l2rpn_baselines` imports (that package is not installed
+   and its dotted paths do not match this layout) with a package docstring. The licence
+   header is kept.
+2. make_agent.py: `from .LJNagent import` became `from .LJNAgent import`. Upstream
+   points at a file name that does not exist (the file is LJNAgent.py), so the module
+   could not be imported.
+3. modules/convex_optim.py: removed the module-level
+   `from lightsim2grid.gridmodel import init`; that name does not exist in
+   lightsim2grid 1.3.1 and stopped the import. The import now sits inside the
+   PandaPowerBackend branch of `_get_powerline_impedance`, the only place that
+   uses `init`. That branch therefore raises ImportError on lightsim2grid 1.3.1;
+   the LightSimBackend branch, the one the workshop uses, is unchanged.
+4. modules/convex_optim.py (eight occurrences) and modules/base_module.py (one):
+   `np.NaN` became `np.nan`. NumPy 2.0 removed `np.NaN`.
+5. modules/topology_nn_policy.py, `TopoNNTopKModule._get_tested_action`: each
+   action taken from the pickled list in assets/nn_act_space/action_12_unsafe_nn.npz
+   is rebuilt with `self.action_space.from_vect(action.to_vect())`. The pickled
+   actions come from an older grid2op and lack private attributes, so adding one
+   to another action raised AttributeError. The action vector has the same 1605
+   entries in both versions.
+   6. modules/convex_optim.py: `theta[...]`, `theta_is_zero[...]` and the result
+   vectors `storage`, `curtailment`, `redispatching` are indexed with
+   `self.bus_or.value.astype(int)` (and the same for `bus_ex`, `bus_load`,
+   `bus_gen`, `bus_storage`), plus `self.bus_gen.value[mask].astype(int)`. CVXPY
+   1.7.5 returns parameter values as float64 even for `integer=True` parameters,
+   so a float index raised IndexError on the danger-start workshop scenario.
+
+Not changed: LJNAgent.py and utils.py needed no edit. The default `model_path` of
+`LJNAgentTopoNN` names a file that is not in models/; `make_agent_topoNN` always
+overrides it with models/RL_training_PPO.zip.
+
+   Dependencies the upstream requirements.txt lists that the workshop now pins:
+   cvxpy, torch, stable-baselines3. gymnasium is pulled in by grid2op.gym_compat.

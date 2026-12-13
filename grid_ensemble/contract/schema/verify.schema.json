@@ -1,0 +1,79 @@
+{
+  "additionalProperties": false,
+  "description": "The simulator checked one proposal.",
+  "properties": {
+    "action_digest": {
+      "title": "Action Digest",
+      "type": "string"
+    },
+    "agent_id": {
+      "title": "Agent Id",
+      "type": "string"
+    },
+    "kind": {
+      "const": "verify",
+      "title": "Kind",
+      "type": "string"
+    },
+    "proposal_id": {
+      "title": "Proposal Id",
+      "type": "string"
+    },
+    "scenario": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Scenario"
+    },
+    "sim_done": {
+      "title": "Sim Done",
+      "type": "boolean"
+    },
+    "sim_exception_count": {
+      "title": "Sim Exception Count",
+      "type": "integer"
+    },
+    "sim_rho_max": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Sim Rho Max"
+    },
+    "step": {
+      "title": "Step",
+      "type": "integer"
+    },
+    "verdict": {
+      "enum": [
+        "PASS",
+        "REJECT"
+      ],
+      "title": "Verdict",
+      "type": "string"
+    }
+  },
+  "required": [
+    "step",
+    "kind",
+    "agent_id",
+    "sim_rho_max",
+    "sim_done",
+    "sim_exception_count",
+    "verdict",
+    "proposal_id",
+    "action_digest"
+  ],
+  "title": "verify",
+  "type": "object"
+}

@@ -1,0 +1,14 @@
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Discipline check
+        run: bash checks/check-discipline.sh
+      - name: Tests (replace with the project's test command)
+        run: exit 0

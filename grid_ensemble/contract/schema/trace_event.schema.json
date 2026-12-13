@@ -1,0 +1,439 @@
+{
+  "$defs": {
+    "Commit": {
+      "additionalProperties": false,
+      "description": "The controller sent one action to the grid; the last event of its step.",
+      "properties": {
+        "action_digest": {
+          "title": "Action Digest",
+          "type": "string"
+        },
+        "agent_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Agent Id"
+        },
+        "arbitrator": {
+          "title": "Arbitrator",
+          "type": "string"
+        },
+        "kind": {
+          "const": "commit",
+          "title": "Kind",
+          "type": "string"
+        },
+        "proposal_id": {
+          "title": "Proposal Id",
+          "type": "string"
+        },
+        "scenario": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scenario"
+        },
+        "step": {
+          "title": "Step",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "step",
+        "kind",
+        "agent_id",
+        "arbitrator",
+        "proposal_id",
+        "action_digest"
+      ],
+      "title": "Commit",
+      "type": "object"
+    },
+    "Fallback": {
+      "additionalProperties": false,
+      "description": "The controller switched from one agent to another instead of using a proposal.",
+      "properties": {
+        "action_digest": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Action Digest"
+        },
+        "emergency": {
+          "default": false,
+          "title": "Emergency",
+          "type": "boolean"
+        },
+        "from_agent": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "From Agent"
+        },
+        "kind": {
+          "const": "fallback",
+          "title": "Kind",
+          "type": "string"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "scenario": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scenario"
+        },
+        "step": {
+          "title": "Step",
+          "type": "integer"
+        },
+        "to_agent": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "To Agent"
+        }
+      },
+      "required": [
+        "step",
+        "kind",
+        "from_agent",
+        "to_agent",
+        "reason"
+      ],
+      "title": "Fallback",
+      "type": "object"
+    },
+    "LLMCall": {
+      "additionalProperties": false,
+      "description": "The controller asked an LLM arbiter for a choice.",
+      "properties": {
+        "choice": {
+          "title": "Choice",
+          "type": "string"
+        },
+        "kind": {
+          "const": "llm_call",
+          "title": "Kind",
+          "type": "string"
+        },
+        "latency_ms": {
+          "title": "Latency Ms",
+          "type": "integer"
+        },
+        "prompt_digest": {
+          "title": "Prompt Digest",
+          "type": "string"
+        },
+        "scenario": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scenario"
+        },
+        "step": {
+          "title": "Step",
+          "type": "integer"
+        },
+        "tokens": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Tokens"
+        },
+        "valid": {
+          "title": "Valid",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "step",
+        "kind",
+        "prompt_digest",
+        "latency_ms",
+        "tokens",
+        "choice",
+        "valid"
+      ],
+      "title": "LLMCall",
+      "type": "object"
+    },
+    "Propose": {
+      "additionalProperties": false,
+      "description": "An agent offered an action; only its identity and digest are recorded.",
+      "properties": {
+        "action_digest": {
+          "title": "Action Digest",
+          "type": "string"
+        },
+        "agent_id": {
+          "title": "Agent Id",
+          "type": "string"
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Confidence"
+        },
+        "kind": {
+          "const": "propose",
+          "title": "Kind",
+          "type": "string"
+        },
+        "proposal_id": {
+          "title": "Proposal Id",
+          "type": "string"
+        },
+        "rationale": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Rationale"
+        },
+        "scenario": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scenario"
+        },
+        "step": {
+          "title": "Step",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "step",
+        "kind",
+        "agent_id",
+        "confidence",
+        "rationale",
+        "proposal_id",
+        "action_digest"
+      ],
+      "title": "Propose",
+      "type": "object"
+    },
+    "Route": {
+      "additionalProperties": false,
+      "description": "The controller measured grid stress and chose a gate.",
+      "properties": {
+        "gate": {
+          "title": "Gate",
+          "type": "string"
+        },
+        "kind": {
+          "const": "route",
+          "title": "Kind",
+          "type": "string"
+        },
+        "regime": {
+          "title": "Regime",
+          "type": "string"
+        },
+        "rho_max": {
+          "title": "Rho Max",
+          "type": "number"
+        },
+        "scenario": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scenario"
+        },
+        "step": {
+          "title": "Step",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "step",
+        "kind",
+        "regime",
+        "rho_max",
+        "gate"
+      ],
+      "title": "Route",
+      "type": "object"
+    },
+    "Verify": {
+      "additionalProperties": false,
+      "description": "The simulator checked one proposal.",
+      "properties": {
+        "action_digest": {
+          "title": "Action Digest",
+          "type": "string"
+        },
+        "agent_id": {
+          "title": "Agent Id",
+          "type": "string"
+        },
+        "kind": {
+          "const": "verify",
+          "title": "Kind",
+          "type": "string"
+        },
+        "proposal_id": {
+          "title": "Proposal Id",
+          "type": "string"
+        },
+        "scenario": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scenario"
+        },
+        "sim_done": {
+          "title": "Sim Done",
+          "type": "boolean"
+        },
+        "sim_exception_count": {
+          "title": "Sim Exception Count",
+          "type": "integer"
+        },
+        "sim_rho_max": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Sim Rho Max"
+        },
+        "step": {
+          "title": "Step",
+          "type": "integer"
+        },
+        "verdict": {
+          "enum": [
+            "PASS",
+            "REJECT"
+          ],
+          "title": "Verdict",
+          "type": "string"
+        }
+      },
+      "required": [
+        "step",
+        "kind",
+        "agent_id",
+        "sim_rho_max",
+        "sim_done",
+        "sim_exception_count",
+        "verdict",
+        "proposal_id",
+        "action_digest"
+      ],
+      "title": "Verify",
+      "type": "object"
+    }
+  },
+  "discriminator": {
+    "mapping": {
+      "commit": "#/$defs/Commit",
+      "fallback": "#/$defs/Fallback",
+      "llm_call": "#/$defs/LLMCall",
+      "propose": "#/$defs/Propose",
+      "route": "#/$defs/Route",
+      "verify": "#/$defs/Verify"
+    },
+    "propertyName": "kind"
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/Route"
+    },
+    {
+      "$ref": "#/$defs/Propose"
+    },
+    {
+      "$ref": "#/$defs/Verify"
+    },
+    {
+      "$ref": "#/$defs/Fallback"
+    },
+    {
+      "$ref": "#/$defs/Commit"
+    },
+    {
+      "$ref": "#/$defs/LLMCall"
+    }
+  ],
+  "title": "trace_event"
+}

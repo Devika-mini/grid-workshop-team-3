@@ -1,0 +1,22 @@
+# NOTICE
+
+This workshop package is released under the MIT licence in `LICENSE`.
+
+## Vendored code
+
+The LJN agent under `grid_ensemble/agents/ljn/` is vendored from the
+L2RPN 2023 winning agent, <https://github.com/lajavaness/l2rpn-2023-ljn-agent>,
+commit `ca0637eab9f098be7f206ed0e46a3900cd4deec0`. It is licensed under the
+Mozilla Public License 2.0; its `LICENSE`, `AUTHORS.txt` and the list of local
+changes in `NOTICE` are kept next to the code.
+
+## Dependencies
+
+`grid2op` is a dependency of this package and is licensed under the Mozilla
+Public License 2.0. Other dependencies keep their own licences as declared in
+their distributions.
+
+## Scenario data
+
+The scenario data used by this workshop comes from the L2RPN Île-de-France 2023
+competition dataset.

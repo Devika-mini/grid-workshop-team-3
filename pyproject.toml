@@ -1,0 +1,44 @@
+[project]
+name = "grid-ensemble"
+version = "0.1.0"
+description = "Agent contract for the grid-ensembles workshop: proposals, trace events, event-order rules."
+requires-python = ">=3.10"
+dependencies = [
+    "pydantic>=2",
+    "grid2op==1.12.6",
+    "lightsim2grid==1.3.1",
+    "cvxpy==1.7.5",
+    "torch==2.12.0",
+    "stable-baselines3==2.9.2",
+    "gymnasium==1.4.0",
+]
+
+[dependency-groups]
+dev = ["pytest", "jsonschema"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+# This package needs CPU inference only. Linux and macOS resolve `torch` from the
+# PyTorch CPU index, which ships no CUDA libraries. Windows is not covered by that
+# index, so it falls back to the CUDA index (unverified; the default PyPI wheel
+# pulls several GB of CUDA libraries).
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-cuda"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true
+
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cpu", marker = "sys_platform != 'win32'" },
+    { index = "pytorch-cuda", marker = "sys_platform == 'win32'" },
+]

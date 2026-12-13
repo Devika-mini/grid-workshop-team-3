@@ -1,0 +1,79 @@
+{
+  "additionalProperties": false,
+  "description": "The controller switched from one agent to another instead of using a proposal.",
+  "properties": {
+    "action_digest": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Action Digest"
+    },
+    "emergency": {
+      "default": false,
+      "title": "Emergency",
+      "type": "boolean"
+    },
+    "from_agent": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "From Agent"
+    },
+    "kind": {
+      "const": "fallback",
+      "title": "Kind",
+      "type": "string"
+    },
+    "reason": {
+      "title": "Reason",
+      "type": "string"
+    },
+    "scenario": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Scenario"
+    },
+    "step": {
+      "title": "Step",
+      "type": "integer"
+    },
+    "to_agent": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "To Agent"
+    }
+  },
+  "required": [
+    "step",
+    "kind",
+    "from_agent",
+    "to_agent",
+    "reason"
+  ],
+  "title": "fallback",
+  "type": "object"
+}
