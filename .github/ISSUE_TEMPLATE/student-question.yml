@@ -1,0 +1,35 @@
+name: Student question
+description: Ask about a rung, a failing check, or a trace. The TA answers with pointers, not solutions.
+labels: ["ta-question"]
+body:
+  - type: dropdown
+    id: team
+    attributes:
+      label: Team
+      options: ["team-1", "team-2", "team-3", "team-4", "team-0 (test)"]
+    validations:
+      required: true
+  - type: dropdown
+    id: rung
+    attributes:
+      label: Rung
+      options: ["R0", "R1", "R2", "RT (reading)", "R3", "R4", "MK", "TA", "R5", "tournament", "setup/install"]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: The command you ran, what you expected, and what came out. Paste the short error, not a whole log.
+    validations:
+      required: true
+  - type: input
+    id: step
+    attributes:
+      label: Trace step id (if this is about a run)
+      placeholder: e.g. step 42 / verify / commit
+  - type: textarea
+    id: tried
+    attributes:
+      label: What did you already try or read?
+      description: Brief pointers you followed from the brief.

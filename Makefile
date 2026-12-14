@@ -28,3 +28,9 @@ dist: bundle-learner
 setup:
 	@printf "COLLECTOR_URL=%s\nCOLLECTOR_TOKEN=%s\nCOLLECTOR_TEAM=%s\n" "$(COLLECTOR_URL)" "$(COLLECTOR_TOKEN)" "$(COLLECTOR_TEAM)" > .env
 	@echo "wrote .env (gitignored). Results post automatically; make rung ... --no-post opts out."
+
+.PHONY: doctor predict
+doctor:
+	uv run python -m grid_ensemble.doctor $(ARGS)
+predict:
+	uv run python -m grid_ensemble.eval.predict_cli --rung "$(R)" --mean "$(MEAN)" --worst "$(WORST)" $(if $(TEAM),--team $(TEAM),) $(if $(NOTE),--note "$(NOTE)",)

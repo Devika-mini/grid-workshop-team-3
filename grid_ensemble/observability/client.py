@@ -20,8 +20,11 @@ class CollectorError(RuntimeError):
 
 def _post(path: str, body: bytes, url: str | None, content_type: str) -> None:
     config = load_config()
-    resolved_url, resolved_token = config[0], config[1] if config else ("", "")
-    base = url if url is not None else resolved_url
+    if config is not None:
+        cfg_url, cfg_token = config[0], config[1]
+    else:
+        cfg_url, cfg_token = "", ""
+    base = url if url is not None else cfg_url
     try:
         parts = urlsplit(base)
         host = parts.hostname
@@ -32,7 +35,7 @@ def _post(path: str, body: bytes, url: str | None, content_type: str) -> None:
         raise CollectorError("No collector configured: run `make setup` (see README) or set COLLECTOR_URL") from error
 
     headers = {"Content-Type": content_type}
-    token = os.environ.get("COLLECTOR_TOKEN") or resolved_token
+    token = os.environ.get("COLLECTOR_TOKEN") or cfg_token
     if token:
         headers["Authorization"] = f"Bearer {token}"
         off_loopback = parts.scheme == "http" and host not in {"127.0.0.1", "localhost", "::1"}
