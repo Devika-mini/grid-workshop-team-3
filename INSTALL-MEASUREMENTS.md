@@ -18,15 +18,7 @@ The cold-cache figure forces re-downloads (`UV_NO_CACHE=1`); a warm uv cache syn
 
 ## Known cost of the shipped greedy baseline
 
-The shipped `GreedyTopologyAgent` in `grid_ensemble/agents/greedy_topology.py` is deliberately
-constrained: it simulates at most five line switches and the splits at their end substations, not the
-full unitary action space. Its test in `tests/test_env.py` runs on the workshop grid
-(`l2rpn_idf_2023`, 118 substations, 186 lines) and asserts the first proposal takes under 1.0 s.
-
-For honesty: the unconstrained grid2op `TopologyGreedy` agent simulates every unitary topology,
-72,974 actions, and took 131 s for the first step on this grid (7.5 s on the 14-substation
-`l2rpn_case14_sandbox`). That is why it is not shipped; do not expect the shipped agent to match
-that search.
+The shipped `GreedyTopologyAgent` in `grid_ensemble/agents/greedy_topology.py` restricts the search to line switches and the splits at their end substations, so it stays under one second per step on the workshop grid. A full unitary topology search is not viable in a live two-hour session.
 
 ## Grid data
 
@@ -35,7 +27,7 @@ There are three copies of the Île-de-France 2023 grid, and they are not interch
 | Copy | Where | Size | Weekly scenarios | Use |
 |---|---|---|---|---|
 | Bundled development copy | inside the `grid2op` package | 3.9 MB | 2 | preflight only |
-| Workshop battery | a fixed subset shipped inside the learner archive | to be measured when built | a fixed subset | every run and the leaderboard |
+| Workshop battery | committed in the team repo under `data/battery/` | 98 MB, 15 scenarios | 15 | every run and the leaderboard |
 | Official competition dataset | downloaded by `grid2op.make("l2rpn_idf_2023")` from the competition server | 5.0 GB archive plus 5.1 GB unpacked | 832 | optional; teams that already have it may point to it |
 
 The official dataset is not a requirement. The library itself warns that the development copy is "not intended for training agents", which is why it is never used for scoring. One weekly scenario is about 6.6 MB, so a battery of fifteen scenarios is about 100 MB.
@@ -56,6 +48,6 @@ opening the battery with `LightSimBackend`, the 3 runs, and writing `trace.jsonl
 
 | Measurement | Value |
 |---|---|
-| Image size | 1.84 GB reported by Docker (1,841,392,980 bytes; 5.79 GB before `torch` was resolved from the PyTorch CPU index) |
+| Image size | 1.84 GB reported by Docker (1,841,392,980 bytes; ) |
 | `docker build --no-cache` wall time | 80.56 s, exit 0 |
 | `docker run --rm grid-ensembles-starter:local make preflight` wall time | 3.42 s (1.198 s measured inside the script), exit 0 |

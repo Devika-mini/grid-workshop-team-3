@@ -1,7 +1,7 @@
 """Run one orchestrator over a battery, then write its trace, result and per-scenario scores.
 
     uv run python -m grid_ensemble.eval.run --battery dev --team demo \\
-        --prediction eval/predictions/demo.json --out-dir eval/runs --post
+        --prediction eval/predictions/demo.json --out-dir eval/runs
 
 The trace is JSON Lines where each event carries its `scenario`; the event models own
 the field. Steps are numbered across the whole run so that a multi-scenario trace still

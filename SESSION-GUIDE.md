@@ -16,7 +16,7 @@ The facilitator runbook holds the clock for the room. It adds a 15-minute opener
 
 | Time (minutes) | Teams do | Artifact they produce | Leaderboard shows |
 |---|---|---|---|
-| 0-10 | Unpack the archive, run the one-line preflight, send one prompt through their coding agent | A passing preflight log and one agent reply | A row for the team, with no rung yet |
+| 0-10 | Clone the team repo, run `make preflight`, send one prompt through their coding agent | A passing preflight log and one agent reply | A row for the team, with no rung yet |
 | 10-70 | Core: write the prediction, run the supplied agent, build the regime router, add an arbiter, read the supplied trace | Prediction file, result file, `route` events, one step committed from two proposals, a written answer for RT | R0, R1, R2 and RT marked per team, ranked by worst-case score first |
 | 70-75 | Rotate roles, read the leaderboard, pick Stretch or stop | Rotated roles recorded by the team | The Stretch rungs become visible |
 | 75-105 | Stretch for teams that finished Core: R3, R4, MK or TA; a team already at R4 may take R5 or the tournament instead | `verify` and `fallback` events, a shared agent card, a named fault id, or `llm_call` events and a tournament result | R3, R4, MK and TA marked; R5 marked only if the endpoint was confirmed; cross-team imports appear |
