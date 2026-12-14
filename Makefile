@@ -24,3 +24,7 @@ bundle-learner:
 
 dist: bundle-learner
 	uv run --locked python -m grid_ensemble.distribution
+.PHONY: setup
+setup:
+	@printf "COLLECTOR_URL=%s\nCOLLECTOR_TOKEN=%s\nCOLLECTOR_TEAM=%s\n" "$(COLLECTOR_URL)" "$(COLLECTOR_TOKEN)" "$(COLLECTOR_TEAM)" > .env
+	@echo "wrote .env (gitignored). Results post automatically; make rung ... --no-post opts out."

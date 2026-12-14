@@ -27,6 +27,7 @@ from grid2op.Environment import Environment
 from grid2op.Observation import BaseObservation
 
 from grid_ensemble.agents.do_nothing import DoNothingAgent
+from grid_ensemble.observability.config import load_config
 from grid_ensemble.battery.build_battery import manifest_digest, read_selection
 from grid_ensemble.battery.env import make_battery_env
 from grid_ensemble.contract import GridAgent, TraceEvent
@@ -139,6 +140,9 @@ def run(
     post_url: str | None = None,
 ) -> RunArtifacts:
     """Play every scenario of `battery`, write the outputs and optionally post them."""
+    if post_url is None:
+        resolved = load_config()
+        post_url = resolved[0] if resolved else None
     scenarios = battery_scenarios(battery)
     if only_first:
         scenarios = scenarios[:1]
@@ -188,7 +192,7 @@ def run(
     violations = check_prediction(prediction_path, written)
     if violations:
         raise ValueError("result disagrees with its prediction: " + "; ".join(violations))
-    if post_url is not None:
+    if post_url:
         post_result(row, post_url)
         post_trace(team, all_events, post_url)
     return RunArtifacts(trace_path, result_path, scores_path, row, tuple(all_events), tuple(runs))
@@ -197,22 +201,27 @@ def run(
 def _parse(argv: list[str]) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     _ = parser.add_argument("--battery", choices=BATTERY_NAMES, default="dev")
-    _ = parser.add_argument("--team", required=True)
+    _ = parser.add_argument("--team", default=None, help="defaults to the configured COLLECTOR_TEAM")
     _ = parser.add_argument("--prediction", required=True)
     _ = parser.add_argument("--out-dir", default="eval-runs")
     _ = parser.add_argument("--max-steps", type=int, default=None)
     _ = parser.add_argument("--first-only", action="store_true")
-    _ = parser.add_argument("--post", action="store_true")
+    _ = parser.add_argument("--post", action="store_true", help="post even if the config is incomplete (default behaviour)")
+    _ = parser.add_argument("--no-post", action="store_true", help="never post, whatever the config says")
     return parser.parse_args(argv)
 
 
 def main(argv: list[str] | None = None) -> int:
     """Run rung R0 (one do-nothing agent) so the harness can be checked end to end."""
     args = _parse(argv if argv is not None else sys.argv[1:])
-    post_url = os.environ.get("COLLECTOR_URL") if args.post else None
-    if args.post and not post_url:
-        raise SystemExit("--post needs COLLECTOR_URL")
-    artifacts = run(SingleAgentRunner(), [DoNothingAgent()], args.battery, args.team,
+    config = load_config()
+    team = args.team or (config[2] if config else "")
+    if not team:
+        raise SystemExit("--team is required (or run make setup first)")
+    post_url: str | None = "" if args.no_post else None
+    if args.post and config is None:
+        raise SystemExit("--post given but no collector configured: run make setup first")
+    artifacts = run(SingleAgentRunner(), [DoNothingAgent()], args.battery, team,
                     args.prediction, args.out_dir, max_steps=args.max_steps,
                     only_first=args.first_only, post_url=post_url)
     print(f"mean={artifacts.result.mean} worst={artifacts.result.worst} -> {artifacts.trace_path.parent}")

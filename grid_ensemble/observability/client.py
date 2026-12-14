@@ -8,6 +8,7 @@ from typing import Final
 from urllib.parse import urlencode, urlsplit
 
 from grid_ensemble.contract import TraceEvent
+from grid_ensemble.observability.config import load_config
 from grid_ensemble.observability.models import Announcement, Hint, JSONValue, ResultRow
 
 _BACKOFF: Final = (0.1, 0.2, 0.4)
@@ -18,7 +19,9 @@ class CollectorError(RuntimeError):
 
 
 def _post(path: str, body: bytes, url: str | None, content_type: str) -> None:
-    base = url if url is not None else os.environ.get("COLLECTOR_URL", "")
+    config = load_config()
+    resolved_url, resolved_token = config[0], config[1] if config else ("", "")
+    base = url if url is not None else resolved_url
     try:
         parts = urlsplit(base)
         host = parts.hostname
@@ -26,10 +29,10 @@ def _post(path: str, body: bytes, url: str | None, content_type: str) -> None:
         if parts.scheme not in {"http", "https"} or not host or parts.query or parts.fragment:
             raise ValueError("expected an HTTP(S) base URL")
     except ValueError as error:
-        raise CollectorError("Pass a valid HTTP(S) collector URL or set COLLECTOR_URL") from error
+        raise CollectorError("No collector configured: run `make setup` (see README) or set COLLECTOR_URL") from error
 
     headers = {"Content-Type": content_type}
-    token = os.environ.get("COLLECTOR_TOKEN", "")
+    token = os.environ.get("COLLECTOR_TOKEN") or resolved_token
     if token:
         headers["Authorization"] = f"Bearer {token}"
         off_loopback = parts.scheme == "http" and host not in {"127.0.0.1", "localhost", "::1"}

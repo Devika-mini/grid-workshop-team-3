@@ -10,6 +10,17 @@ make preflight
 
 It plays five do-nothing steps on the bundled development grid and prints one summary line.
 
+## 1b. Post your results (once)
+
+Ask your instructor for the collector URL and your team's token, then run once:
+
+```sh
+make setup COLLECTOR_URL=http://<host>:<port> COLLECTOR_TOKEN=<your-team-token> COLLECTOR_TEAM=team-N
+```
+
+That writes a gitignored `.env`. From then on every rung run posts its
+result and trace automatically. `uv run python -m grid_ensemble.eval.run ... --no-post` opts out for one run.
+
 ## 2. Laptop install
 
 `make preflight` needs the environment first. On a Linux laptop, install it with `uv`:
