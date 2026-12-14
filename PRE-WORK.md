@@ -26,9 +26,9 @@ Tell the instructor immediately. A team without a working coding agent cannot do
 
 If the lab assistant gives you a hint, that rung is recorded and shown on the leaderboard as **"hinted, not mastered"**, whatever your check says. The assistant tells you this before it answers. Ask for help when you are stuck; the flag is for the debrief, not a penalty.
 
-## Not confirmed in the plan
+## Getting help on the day
 
-Student GitLab accounts do not exist yet, so the issues channel is not available on 15 December. The day's primary path is the instructor's report plus dashboard announcements, with the TA in the room. Do not assume the issues channel on the day.
+Questions go in as GitHub issues on your team repo (use the issue form). The lab assistant replies with pointers and questions, not solutions; any hint marks that rung as hinted, not mastered. Dashboard announcements and the TA in the room are the fallback.
 
 ## What to bring on the day
 

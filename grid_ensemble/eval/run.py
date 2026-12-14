@@ -140,9 +140,6 @@ def run(
     post_url: str | None = None,
 ) -> RunArtifacts:
     """Play every scenario of `battery`, write the outputs and optionally post them."""
-    if post_url is None:
-        resolved = load_config()
-        post_url = resolved[0] if resolved else None
     scenarios = battery_scenarios(battery)
     if only_first:
         scenarios = scenarios[:1]
@@ -218,9 +215,14 @@ def main(argv: list[str] | None = None) -> int:
     team = args.team or (config[2] if config else "")
     if not team:
         raise SystemExit("--team is required (or run make setup first)")
-    post_url: str | None = "" if args.no_post else None
-    if args.post and config is None:
+    if args.no_post:
+        post_url: str | None = ""
+    elif config is not None:
+        post_url = config[0]
+    elif args.post:
         raise SystemExit("--post given but no collector configured: run make setup first")
+    else:
+        post_url = None
     artifacts = run(SingleAgentRunner(), [DoNothingAgent()], args.battery, team,
                     args.prediction, args.out_dir, max_steps=args.max_steps,
                     only_first=args.first_only, post_url=post_url)
