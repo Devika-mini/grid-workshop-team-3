@@ -30,6 +30,7 @@ if git rev-parse -q --verify origin/main >/dev/null 2>&1; then
 fi
 
 
+
 # --- collector secrets (grid workshop) ---
 if git ls-files | grep -qE '(^|/)\.env$'; then
   echo "FAIL: .env is gitignored local config and must never be tracked (make setup writes it)."
@@ -39,5 +40,4 @@ if git grep -nE 'COLLECTOR_TOKEN=[A-Za-z0-9_-]{8,}' -- . ':!*.md' ':!*.example.j
   echo "FAIL: possible hardcoded collector token in a tracked file."
   exit 1
 fi
-
 echo "DISCIPLINE OK: no conflict markers, no secret patterns, no camouflaged tests"

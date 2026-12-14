@@ -7,4 +7,6 @@ dist/
 pytest-of-*/
 .tmp*/
 uv-*.lock
+data/
 build/
+.env

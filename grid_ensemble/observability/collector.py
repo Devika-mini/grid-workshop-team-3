@@ -233,17 +233,13 @@ def make_server(
     return server
 
 
-class _Options(argparse.Namespace):
-    host: str | None = None
-    port: int | None = None
-
-
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     _ = parser.add_argument("--host", default=os.environ.get("COLLECTOR_HOST"))
     _ = parser.add_argument("--port", type=int, default=os.environ.get("COLLECTOR_PORT"))
-    args = _Options()
-    _ = parser.parse_args(namespace=args)
+    # A pre-populated Namespace would stop argparse from applying the env-based
+    # defaults (the attributes already exist), so parse into a plain Namespace.
+    args = parser.parse_args()
     port = args.port
     if args.host is None or port is None:
         parser.error("set --host and --port, or COLLECTOR_HOST and COLLECTOR_PORT")

@@ -56,18 +56,3 @@ def check_verified(steps: dict[int, Step], no_action_digest: str) -> str | None:
                     continue
     return None
 
-
-def check_llm(steps: dict[int, Step]) -> str | None:
-    saw_call = False
-    for step, group in steps.items():
-        for index, event in enumerate(group):
-            if not isinstance(event, LLMCall):
-                continue
-            saw_call = True
-            before, after = group[:index], group[index + 1:]
-            if event.valid:
-                if not any(isinstance(e, Propose) and e.agent_id == event.choice for e in before):
-                    return f"step {step}: LLM choice is not a current proposal id"
-            elif not any(isinstance(e, Fallback) for e in after):
-                return f"step {step}: invalid LLM choice was not followed by fallback"
-    return None if saw_call else "no llm_call events"

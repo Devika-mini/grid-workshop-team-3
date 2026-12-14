@@ -6,8 +6,8 @@ Read this before the session. The room has no time for installs or account setup
 
 | # | Item | Done when | Notes |
 |---|---|---|---|
-| 1 | A ready laptop | `uv sync` and `make preflight` succeed, and `uv run pytest orchestrators -q` shows R0 passing and the five unimplemented rungs reporting "not implemented" | That output is expected: 1 passed and 5 not built yet. Windows and macOS are unverified; test yours early |
-| 2 | One working coding agent per team, with its own account | At least one member's agent answers one real prompt: create a file, run a command, show the output | Claude Code, Codex, OpenCode or similar. A trial that expires before the workshop does not count |
+| 1 | A ready laptop | `uv sync` and `make preflight` succeed, and `uv run pytest orchestrators -q` shows R0 passing and the four unimplemented rungs reporting "not implemented" | That output is expected: 1 passed and 4 not built yet. Windows and macOS are unverified; test yours early |
+| 2 | A working coding agent per participant, with its own account | Every participant's own agent answers one real prompt: create a file, run a command, show the output | Claude Code, Codex, OpenCode or similar. A trial that expires before the workshop does not count |
 | 3 | The adapter brief done with your coding agent | Your policy implements the `GridAgent` contract and produces a `Proposal`, or you have chosen a supplied baseline | The agent does the adapter work from the brief; do not hand-code it. If your policy does not port, use a supplied baseline: do-nothing, greedy topology, or the LJN heuristic. That is a supported path, not a failure |
 | 4 | Your own policy and weights, if you use one | A short episode runs through the contract on your machine | Bring the policy file and weights. The baselines and the battery are already in the repo |
 | 5 | The team repo cloned | `git clone` of your team repo succeeds and `data/battery/chronics/` contains 15 scenarios | Everything you need is in the repo — no archive, checksum or separate download |
