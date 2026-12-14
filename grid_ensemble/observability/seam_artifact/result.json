@@ -1,17 +1,19 @@
 {
-  "team": "golden",
-  "rung": "single",
-  "strategy": "SingleAgentRunner",
+  "team": "seam-demo",
+  "rung": "r1",
+  "strategy": "ensemble",
   "agent_ids": [
-    "do_nothing"
+    "greedy",
+    "safe"
   ],
-  "battery_id": "dev",
-  "manifest_digest": "6f225f251f6f88b1e9df09f3e0c12e2e990076fd87ed8f1a80b82d9ec159e046",
-  "prediction_digest": "8f3f29b1c47550e752ca2e1fc9de0658143bd076e37cd417ec5e460644ac0971",
-  "mean": 0.0,
-  "worst": 0.0,
+  "battery_id": "synthetic-battery",
+  "manifest_digest": "99d35512273e0bf7ceb7a67b0ec97805a5c6cfb2b30a8852e5c452c6cf6a108f",
+  "prediction_digest": "125a675d862b457dfddb20517e3921e9f7c6254e838e51ee2d198196d6f93abb",
+  "mean": 0.85,
+  "worst": 0.8,
   "per_scenario": {
-    "2035-01-15_8": 0.0
+    "calm": 0.9,
+    "stressed": 0.8
   },
-  "created_at": "2026-11-26T08:56:56Z"
+  "created_at": "2026-01-01T00:00:00Z"
 }

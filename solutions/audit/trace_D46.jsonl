@@ -1,0 +1,9 @@
+{"step": 4, "kind": "route", "regime": "n-1", "rho_max": 1.0041542053222656, "gate": "single", "scenario": "2035-01-15_8"}
+{"step": 4, "kind": "propose", "agent_id": "do_nothing", "confidence": null, "rationale": null, "action_digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a", "scenario": "2035-01-15_8"}
+{"step": 4, "kind": "commit", "agent_id": "do_nothing", "arbitrator": "R1", "action_digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a", "scenario": "2035-01-15_8"}
+{"step": 5, "kind": "route", "regime": "safe", "rho_max": 0.8505488038063049, "gate": "single", "scenario": "2035-01-15_8"}
+{"step": 5, "kind": "propose", "agent_id": "do_nothing", "confidence": null, "rationale": null, "action_digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a", "scenario": "2035-01-15_8"}
+{"step": 5, "kind": "commit", "agent_id": "do_nothing", "arbitrator": "R1", "action_digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a", "scenario": "2035-01-15_8"}
+{"step": 6, "kind": "route", "regime": "n-1", "rho_max": 0.8607437014579773, "gate": "single", "scenario": "2035-01-15_8"}
+{"step": 6, "kind": "propose", "agent_id": "do_nothing", "confidence": null, "rationale": null, "action_digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a", "scenario": "2035-01-15_8"}
+{"step": 6, "kind": "commit", "agent_id": "do_nothing", "arbitrator": "R1", "action_digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a", "scenario": "2035-01-15_8"}

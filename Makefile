@@ -6,11 +6,11 @@ check:
 	uv run pytest
 	uv run python -m grid_ensemble.eval.check
 
-.PHONY: rung bundle-learner dist R0 R1 R2 R3 R4 R5 RT MK TA tournament
+.PHONY: rung bundle-learner dist R0 R1 R2 R3 R4 RT MK TA tournament
 rung:
 	@:
 
-R0 R1 R2 R3 R4 R5:
+R0 R1 R2 R3 R4:
 	uv run python -m grid_ensemble.rungs $@
 
 RT MK TA:

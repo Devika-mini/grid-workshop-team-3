@@ -1,0 +1,28 @@
+{"step": 1, "kind": "route", "regime": "danger", "rho_max": 1.00340735912323, "gate": "single", "scenario": "2035-01-15_8"}
+{"step": 1, "kind": "propose", "agent_id": "candidate-0", "confidence": 1.0, "rationale": null, "action_digest": "a922ae55f4825572bd8438bc3e3e9fbba13bc5cae4eca66babca2416d1da7ea7", "scenario": "2035-01-15_8"}
+{"step": 1, "kind": "propose", "agent_id": "candidate-1", "confidence": 0.875, "rationale": null, "action_digest": "a6b2f1a554ded007e8aa8bf4b468285e4fd457deb5cd52e7680e0ca990c82204", "scenario": "2035-01-15_8"}
+{"step": 1, "kind": "propose", "agent_id": "candidate-2", "confidence": 0.75, "rationale": null, "action_digest": "da2715cee08cae07dbe67fb0cd3198efe07d27b1dab967d2e6b5a2e08f0119d2", "scenario": "2035-01-15_8"}
+{"step": 1, "kind": "propose", "agent_id": "candidate-3", "confidence": 0.625, "rationale": null, "action_digest": "1b1b155b02f48246cae4031ac7b5c0b38a7c59fb20768b552712cbf1d88a7445", "scenario": "2035-01-15_8"}
+{"step": 1, "kind": "propose", "agent_id": "candidate-4", "confidence": 0.5, "rationale": null, "action_digest": "818c10f03f9b36ff68492c67483763f0d49356fa05bcbca1caeb87ba5737282b", "scenario": "2035-01-15_8"}
+{"step": 1, "kind": "propose", "agent_id": "candidate-5", "confidence": 0.375, "rationale": null, "action_digest": "73d1176f759e946aada82a8220aa2aca982833310f96fa7cd6b89d3e0333da64", "scenario": "2035-01-15_8"}
+{"step": 1, "kind": "propose", "agent_id": "candidate-6", "confidence": 0.25, "rationale": null, "action_digest": "797c9aa97a62141eec6e995ba12ba46cffefdb30559308ed94b327f13be46a32", "scenario": "2035-01-15_8"}
+{"step": 1, "kind": "propose", "agent_id": "candidate-7", "confidence": 0.125, "rationale": null, "action_digest": "19d306b82430bf8c42008609de137f196893537021f312877fa1860168b59963", "scenario": "2035-01-15_8"}
+{"step": 1, "kind": "commit", "agent_id": "candidate-2", "arbitrator": "R3", "action_digest": "da2715cee08cae07dbe67fb0cd3198efe07d27b1dab967d2e6b5a2e08f0119d2", "scenario": "2035-01-15_8"}
+{"step": 2, "kind": "route", "regime": "safe", "rho_max": 0.8552131056785583, "gate": "single", "scenario": "2035-01-15_8"}
+{"step": 2, "kind": "propose", "agent_id": "candidate-0", "confidence": 1.0, "rationale": null, "action_digest": "b9a082be48cb6aa1aaeafc161aa957baef2f93e562a23146154c020a20aa2dde", "scenario": "2035-01-15_8"}
+{"step": 2, "kind": "propose", "agent_id": "candidate-1", "confidence": 0.875, "rationale": null, "action_digest": "ea3177ffc6a48af93d809a0c18365f3dd870e21f7499e97a7192cc039cc14ea4", "scenario": "2035-01-15_8"}
+{"step": 2, "kind": "propose", "agent_id": "candidate-2", "confidence": 0.75, "rationale": null, "action_digest": "859428b5b5fc37e9632694a547d5f72a0a518eebafdfe78e9949e1c134764f01", "scenario": "2035-01-15_8"}
+{"step": 2, "kind": "propose", "agent_id": "candidate-3", "confidence": 0.625, "rationale": null, "action_digest": "92f6c9085c7d4ef6aa34612947913375191ca7f8f8f0ba5fb29ec4f45a2bd6b1", "scenario": "2035-01-15_8"}
+{"step": 2, "kind": "propose", "agent_id": "candidate-4", "confidence": 0.5, "rationale": null, "action_digest": "6f695b2809164b711698eb398337283602b758aed074448af00fedf215fad2ee", "scenario": "2035-01-15_8"}
+{"step": 2, "kind": "propose", "agent_id": "candidate-5", "confidence": 0.375, "rationale": null, "action_digest": "a922ae55f4825572bd8438bc3e3e9fbba13bc5cae4eca66babca2416d1da7ea7", "scenario": "2035-01-15_8"}
+{"step": 2, "kind": "propose", "agent_id": "candidate-6", "confidence": 0.25, "rationale": null, "action_digest": "f60e86fe7a732374a3b9647836f271a663e1e712f003622a30463707cd4f145e", "scenario": "2035-01-15_8"}
+{"step": 2, "kind": "propose", "agent_id": "candidate-7", "confidence": 0.125, "rationale": null, "action_digest": "40f325eed836bb96a634d53b176ab87d21b260f0b71c1944f2c3a90c8e6a5d97", "scenario": "2035-01-15_8"}
+{"step": 2, "kind": "verify", "agent_id": "candidate-0", "sim_rho_max": null, "sim_done": true, "sim_exception_count": 1, "verdict": "REJECT", "scenario": "2035-01-15_8"}
+{"step": 2, "kind": "verify", "agent_id": "candidate-1", "sim_rho_max": null, "sim_done": true, "sim_exception_count": 1, "verdict": "REJECT", "scenario": "2035-01-15_8"}
+{"step": 2, "kind": "verify", "agent_id": "candidate-2", "sim_rho_max": null, "sim_done": true, "sim_exception_count": 1, "verdict": "REJECT", "scenario": "2035-01-15_8"}
+{"step": 2, "kind": "verify", "agent_id": "candidate-3", "sim_rho_max": 1.0527210235595703, "sim_done": false, "sim_exception_count": 0, "verdict": "REJECT", "scenario": "2035-01-15_8"}
+{"step": 2, "kind": "verify", "agent_id": "candidate-4", "sim_rho_max": 0.9004486203193665, "sim_done": false, "sim_exception_count": 0, "verdict": "PASS", "scenario": "2035-01-15_8"}
+{"step": 2, "kind": "verify", "agent_id": "candidate-5", "sim_rho_max": null, "sim_done": true, "sim_exception_count": 1, "verdict": "REJECT", "scenario": "2035-01-15_8"}
+{"step": 2, "kind": "verify", "agent_id": "candidate-6", "sim_rho_max": null, "sim_done": true, "sim_exception_count": 1, "verdict": "REJECT", "scenario": "2035-01-15_8"}
+{"step": 2, "kind": "verify", "agent_id": "candidate-7", "sim_rho_max": 0.9106387495994568, "sim_done": false, "sim_exception_count": 0, "verdict": "PASS", "scenario": "2035-01-15_8"}
+{"step": 2, "kind": "commit", "agent_id": "candidate-4", "arbitrator": "R3", "action_digest": "6f695b2809164b711698eb398337283602b758aed074448af00fedf215fad2ee", "scenario": "2035-01-15_8"}

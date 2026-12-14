@@ -2,6 +2,8 @@
 
 Follow these rules in this repository. CI enforces them; violations are auto-reverted.
 
+Set up the environment with `uv sync` before running anything; never commit `.env` files or tokens.
+
 ## Branches
 
 - Create a branch before changing files: `<actor>/<task-slug>` (e.g. `codex/add-validation`).

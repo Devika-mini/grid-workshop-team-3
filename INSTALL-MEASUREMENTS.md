@@ -42,12 +42,3 @@ opening the battery with `LightSimBackend`, the 3 runs, and writing `trace.jsonl
 `result.json` and `scores.json`. Target: at most 120 s. The built battery is 98,479,332 bytes
 (15 scenarios: `dev` 3, `full` 12).
 
-## Docker image
-
-`grid-ensembles-starter:local`, built with Docker 29.10.0 on this machine from the `python:3.12-slim` image.
-
-| Measurement | Value |
-|---|---|
-| Image size | 1.84 GB reported by Docker (1,841,392,980 bytes; ) |
-| `docker build --no-cache` wall time | 80.56 s, exit 0 |
-| `docker run --rm grid-ensembles-starter:local make preflight` wall time | 3.42 s (1.198 s measured inside the script), exit 0 |

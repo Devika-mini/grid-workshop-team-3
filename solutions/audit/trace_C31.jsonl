@@ -1,0 +1,17 @@
+{"step": 9, "kind": "route", "regime": "safe", "rho_max": 0.8846950531005859, "gate": "single", "scenario": "2035-01-15_8"}
+{"step": 9, "kind": "propose", "agent_id": "greedy_topology", "confidence": 0.8, "rationale": null, "action_digest": "010bc3a86e84ac9244379437f406283f27fc2f60257b819128e9699b67b75a87", "scenario": "2035-01-15_8"}
+{"step": 9, "kind": "propose", "agent_id": "do_nothing", "confidence": null, "rationale": null, "action_digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a", "scenario": "2035-01-15_8"}
+{"step": 9, "kind": "verify", "agent_id": "greedy_topology", "sim_rho_max": 0.9086223244667053, "sim_done": false, "sim_exception_count": 0, "verdict": "PASS", "scenario": "2035-01-15_8"}
+{"step": 9, "kind": "commit", "agent_id": "greedy_topology", "arbitrator": "R4", "action_digest": "010bc3a86e84ac9244379437f406283f27fc2f60257b819128e9699b67b75a87", "scenario": "2035-01-15_8"}
+{"step": 10, "kind": "route", "regime": "safe", "rho_max": 0.8923315405845642, "gate": "single", "scenario": "2035-01-15_8"}
+{"step": 10, "kind": "propose", "agent_id": "greedy_topology", "confidence": 0.8, "rationale": null, "action_digest": "99247bf77dd35685000f84c057a2ed92986558342bb091342d6e71d376d382de", "scenario": "2035-01-15_8"}
+{"step": 10, "kind": "propose", "agent_id": "do_nothing", "confidence": null, "rationale": null, "action_digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a", "scenario": "2035-01-15_8"}
+{"step": 10, "kind": "verify", "agent_id": "greedy_topology", "sim_rho_max": 1.1102644205093384, "sim_done": false, "sim_exception_count": 0, "verdict": "REJECT", "scenario": "2035-01-15_8"}
+{"step": 10, "kind": "verify", "agent_id": "do_nothing", "sim_rho_max": 0.9161931276321411, "sim_done": false, "sim_exception_count": 0, "verdict": "PASS", "scenario": "2035-01-15_8"}
+{"step": 10, "kind": "fallback", "from_agent": "greedy_topology", "to_agent": "reserve", "reason": "first proposal rejected by simulate", "scenario": "2035-01-15_8"}
+{"step": 10, "kind": "commit", "agent_id": "reserve", "arbitrator": "R4", "action_digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a", "scenario": "2035-01-15_8"}
+{"step": 11, "kind": "route", "regime": "safe", "rho_max": 0.8993901610374451, "gate": "single", "scenario": "2035-01-15_8"}
+{"step": 11, "kind": "propose", "agent_id": "greedy_topology", "confidence": 0.8, "rationale": null, "action_digest": "37577a6123021564b71bdc921a95de71967306879588a785ec07a477d4afbdaf", "scenario": "2035-01-15_8"}
+{"step": 11, "kind": "propose", "agent_id": "do_nothing", "confidence": null, "rationale": null, "action_digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a", "scenario": "2035-01-15_8"}
+{"step": 11, "kind": "verify", "agent_id": "greedy_topology", "sim_rho_max": 0.9246090054512024, "sim_done": false, "sim_exception_count": 0, "verdict": "PASS", "scenario": "2035-01-15_8"}
+{"step": 11, "kind": "commit", "agent_id": "greedy_topology", "arbitrator": "R4", "action_digest": "37577a6123021564b71bdc921a95de71967306879588a785ec07a477d4afbdaf", "scenario": "2035-01-15_8"}

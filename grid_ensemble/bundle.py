@@ -15,7 +15,6 @@ BRIEFS: Final = (
     ("stretch/R3", "make rung R3", "R3"), ("stretch/R4", "make rung R4", "R4"),
     ("stretch/MK", "make rung MK TRACE=trace.jsonl AGENT_ID=partner-id", "day-time only"),
     ("stretch/TA", "make rung TA TRACE=audit.jsonl", "instructor graded"),
-    ("advanced/R5", "make rung R5", "R5"),
     ("advanced/tournament", 'make rung tournament RESULTS="a/result.json b/result.json"', "day-time only"),
     ("adapter", "uv run pytest tests/contract -q", "not run by bundle"),
 )
@@ -122,7 +121,7 @@ def main() -> None:
         if learner.exists():
             _ = learner.rename(scratch / "previous")
         _ = copy.rename(learner)
-    print("Learner copy: build/learner (R0 passes; R1–R5 not implemented)")
+    print("Learner copy: build/learner (R0 passes; R1–R4 not implemented)")
 
 
 if __name__ == "__main__":

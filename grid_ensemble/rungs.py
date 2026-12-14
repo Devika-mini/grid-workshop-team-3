@@ -2,7 +2,6 @@
 
 import sys
 from collections.abc import Callable, Sequence
-from contextlib import ExitStack, nullcontext
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from importlib import import_module
@@ -10,7 +9,6 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from threading import Thread
 from typing import Final, Literal, TypeAlias, assert_never, cast
-from typing import ContextManager
 
 from grid2op.Action import BaseAction
 from grid2op.Environment import Environment
@@ -30,16 +28,16 @@ from grid_ensemble.eval.scoring import Outcome
 from grid_ensemble.eval.tracefile import read_trace, scenario_events
 from grid_ensemble.observability.auth import TokenPolicy
 from grid_ensemble.observability.collector import make_server
-from grid_ensemble.rung_trace import Step, check_llm, check_verified, steps_in
+from grid_ensemble.rung_trace import Step, check_verified, steps_in
 
-Rung: TypeAlias = Literal["R0", "R1", "R2", "R3", "R4", "R5"]
-RUNGS: Final[tuple[Rung, ...]] = ("R0", "R1", "R2", "R3", "R4", "R5")
+Rung: TypeAlias = Literal["R0", "R1", "R2", "R3", "R4"]
+RUNGS: Final[tuple[Rung, ...]] = ("R0", "R1", "R2", "R3", "R4")
 RUNG_BY_NAME: Final[dict[str, Rung]] = {rung: rung for rung in RUNGS}
 Agents: TypeAlias = Sequence[GridAgent[BaseObservation, BaseAction]]
 Build: TypeAlias = Callable[[Environment], tuple[Orchestrator, Agents]]
 MODULES: Final = {
     "R1": "r1_regime", "R2": "r2_propose_arbitrate", "R3": "r3_verify_commit",
-    "R4": "r4_fallback", "R5": "r5_llm_arbiter",
+    "R4": "r4_fallback",
 }
 
 
@@ -87,14 +85,6 @@ def _load(rung: Rung, package: str) -> Build:
     return cast(Build, candidate)
     return build
 
-
-def _llm_setup(rung: Rung, package: str) -> ContextManager[None]:
-    """The instructor's R5 reference talks to a stub on port 0; nothing else needs a model."""
-    if rung != "R5" or package != "solutions":
-        return nullcontext()
-    from solutions.stub_llm import stub_llm_config
-
-    return stub_llm_config()
 
 
 def _r0(artifacts: RunArtifacts, steps: dict[int, Step], out: Path) -> None:
@@ -156,7 +146,7 @@ def check_rung(rung: Rung, out: Path, *, package: str = "orchestrators") -> RunA
                         out, max_steps=20, only_first=True)
     else:
         build = _load(rung, package)
-        with _llm_setup(rung, package), make_battery_env() as setup_env:
+        with make_battery_env() as setup_env:
             no_action_digest = action_digest(setup_env.action_space())
             orchestrator, agents = build(setup_env)
             observed = ObservedRun(orchestrator)
@@ -185,9 +175,6 @@ def check_rung(rung: Rung, out: Path, *, package: str = "orchestrators") -> RunA
             baseline = check_rung("R3", out, package=package).scenarios[0]
             if episode.scenario != baseline.scenario or episode.steps <= baseline.steps:
                 raise RungFailure(f"R4: {episode.scenario}: R4 survived {episode.steps}; R3 survived {baseline.steps}")
-        case "R5":
-            if problem := check_llm(steps):
-                raise RungFailure(f"R5: {problem}")
         case unreachable:
             assert_never(unreachable)
     return artifacts
@@ -196,7 +183,7 @@ def check_rung(rung: Rung, out: Path, *, package: str = "orchestrators") -> RunA
 def main(args: list[str]) -> int:
     rung = RUNG_BY_NAME.get(args[0]) if len(args) == 1 else None
     if rung is None:
-        print("usage: make rung R0|R1|R2|R3|R4|R5", file=sys.stderr)
+        print("usage: make rung R0|R1|R2|R3|R4", file=sys.stderr)
         return 2
     out = Path("build/rungs") / rung.lower()
     out.mkdir(parents=True, exist_ok=True)
