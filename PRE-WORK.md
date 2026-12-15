@@ -12,7 +12,7 @@ Read this before the session. The room has no time for installs or account setup
 | 4 | Your own policy and weights, if you use one | A short episode runs through the contract on your machine | Bring the policy file and weights. The baselines and the battery are already in the repo |
 | 5 | The team repo cloned | `git clone` of your team repo succeeds and `data/battery/chronics/` contains 15 scenarios | Everything you need is in the repo — no archive, checksum or separate download |
 | 6 | The session guide read | You can say what Core is (R0, R1, R2, RT) and what a rung is | Ten minutes of reading saves twenty minutes of confusion |
-| 7 | Charger and a working network path | The laptop survives two hours without a socket, or you have a charger, and you can open the collector URL from the room | Run `make setup` with the URL and token from the instructor, then check the leaderboard opens |
+| 7 | Charger and a working network path | The laptop survives two hours without a socket, or you have a charger, and you can push to your team repo | Run `make setup TEAM=team-3`, then check a `git push` to your team repo works |
 
 ## If item 1 or item 2 fails
 

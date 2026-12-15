@@ -9,4 +9,3 @@ pytest-of-*/
 uv-*.lock
 data/
 build/
-.env

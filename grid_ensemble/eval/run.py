@@ -15,9 +15,11 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import subprocess
 import sys
 from collections.abc import Sequence
 from datetime import UTC, datetime
+from hashlib import sha256
 from pathlib import Path
 from time import perf_counter
 from typing import Final
@@ -40,6 +42,7 @@ from grid_ensemble.eval.results import RunArtifacts, ScenarioRun
 from grid_ensemble.eval.scoring import Outcome, final_score, raw_score, summarize
 from grid_ensemble.eval.tracefile import RESULT_NAME, SCORES_NAME, TRACE_NAME, trace_line
 from grid_ensemble.observability.client import post_result, post_trace
+from grid_ensemble.observability.config import load_team
 from grid_ensemble.observability.models import ResultRow
 
 BATTERY_NAMES: Final = ("dev", "full")
@@ -194,6 +197,61 @@ def run(
         post_trace(team, all_events, post_url)
     return RunArtifacts(trace_path, result_path, scores_path, row, tuple(all_events), tuple(runs))
 
+def _result_digest(row: ResultRow) -> str:
+    """The same canonical-JSON digest the collector uses to ignore a retried post."""
+    canonical = json.dumps(row.model_dump(mode="json"), sort_keys=True, separators=(",", ":"))
+    return sha256(canonical.encode()).hexdigest()
+
+
+def _git(repo: Path, *argv: str) -> subprocess.CompletedProcess[str]:
+    return subprocess.run(["git", "-C", str(repo), *argv], capture_output=True, text=True, timeout=120)
+
+
+def commit_and_push(row: ResultRow, prediction_path: str | Path, run_dir: str | Path) -> None:
+    """Commit the run directory and the prediction file, then push the current branch.
+
+    The default result transport: the rung check is local and already done, so a
+    failed push is a warning, never a failed run.
+    """
+    top = _git(Path.cwd(), "rev-parse", "--show-toplevel")
+    if top.returncode != 0:
+        print(f"warning: result kept in {run_dir}; not inside a git repository — the rung check is already done")
+        return
+    repo = Path(top.stdout.strip())
+    targets: list[Path] = []
+    for candidate in (Path(prediction_path), Path(run_dir)):
+        resolved = candidate.resolve()
+        if resolved.is_dir():
+            targets.extend(sorted(resolved.rglob("*")))
+        elif resolved.exists():
+            targets.append(resolved)
+        else:
+            print(f"warning: {candidate} not found; skipping it in the result commit")
+    inside = [path for path in targets if path.is_file() and repo in path.parents]
+    if not inside:
+        print(f"warning: result kept in {run_dir}; nothing to commit inside the repository — the rung check is already done")
+        return
+    _ = _git(repo, "add", "--", *[str(path) for path in inside])
+    message = f"result: {row.team}/{row.battery_id} {row.rung} digest={_result_digest(row)[:12]}"
+    committed = _git(repo, "commit", "-m", message)
+    if committed.returncode != 0:
+        print(f"warning: result kept in {run_dir}; commit failed ({committed.stderr.strip()[:120]}) — the rung check is already done")
+        return
+    branch = _git(repo, "rev-parse", "--abbrev-ref", "HEAD").stdout.strip()
+    upstream = _git(repo, "rev-parse", "--abbrev-ref", "--symbolic-full-name", f"@{{u}}")
+    pushed = (
+        _git(repo, "push")
+        if upstream.returncode == 0
+        else _git(repo, "push", "-u", "origin", "HEAD")
+    )
+    if pushed.returncode != 0:
+        print(
+            f"warning: result kept in {run_dir}; push when online — the rung check is already done "
+            f"(branch {branch}: {pushed.stderr.strip()[:120]})"
+        )
+    else:
+        print(f"result pushed: {message} (branch {branch})")
+
 
 def _parse(argv: list[str]) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -203,30 +261,37 @@ def _parse(argv: list[str]) -> argparse.Namespace:
     _ = parser.add_argument("--out-dir", default="eval-runs")
     _ = parser.add_argument("--max-steps", type=int, default=None)
     _ = parser.add_argument("--first-only", action="store_true")
-    _ = parser.add_argument("--post", action="store_true", help="post even if the config is incomplete (default behaviour)")
-    _ = parser.add_argument("--no-post", action="store_true", help="never post, whatever the config says")
+    _ = parser.add_argument("--post", action="store_true", help="HTTP transport only: post even if the config is incomplete")
+    _ = parser.add_argument("--no-post", action="store_true", help="no transport for this run: neither push nor post")
+    _ = parser.add_argument("--transport", choices=("git", "http", "none"), default=None,
+                            help="result transport (default: git; env GRID_TRANSPORT overrides)")
     return parser.parse_args(argv)
-
 
 def main(argv: list[str] | None = None) -> int:
     """Run rung R0 (one do-nothing agent) so the harness can be checked end to end."""
     args = _parse(argv if argv is not None else sys.argv[1:])
     config = load_config()
-    team = args.team or (config[2] if config else "")
+    team = args.team or (config[2] if config else "") or load_team()
     if not team:
         raise SystemExit("--team is required (or run make setup first)")
+    transport = args.transport or os.environ.get("GRID_TRANSPORT", "git").lower()
     if args.no_post:
-        post_url: str | None = ""
-    elif config is not None:
-        post_url = config[0]
-    elif args.post:
-        raise SystemExit("--post given but no collector configured: run make setup first")
+        transport = "none"
+    if transport == "http":
+        if config is not None:
+            post_url: str | None = config[0]
+        elif args.post:
+            raise SystemExit("--post given but no collector configured: run make setup first")
+        else:
+            post_url = None
     else:
         post_url = None
     artifacts = run(SingleAgentRunner(), [DoNothingAgent()], args.battery, team,
                     args.prediction, args.out_dir, max_steps=args.max_steps,
                     only_first=args.first_only, post_url=post_url)
     print(f"mean={artifacts.result.mean} worst={artifacts.result.worst} -> {artifacts.trace_path.parent}")
+    if transport == "git":
+        commit_and_push(artifacts.result, args.prediction, artifacts.trace_path.parent)
     return 0
 
 
