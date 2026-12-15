@@ -1,5 +1,7 @@
 """R1: ask only the agent selected by the observed stress regime."""
 
+from __future__ import annotations
+
 from grid2op.Action import BaseAction
 from grid2op.Environment import Environment
 from grid2op.Observation import BaseObservation

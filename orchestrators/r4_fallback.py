@@ -1,5 +1,7 @@
 """R4: replace rejected first choices with verified recovery proposals."""
 
+from __future__ import annotations
+
 from grid2op.Action import BaseAction
 from grid2op.Environment import Environment
 from grid2op.Observation import BaseObservation
@@ -8,8 +10,9 @@ from grid_ensemble.contract import Fallback, GridAgent, Proposal
 from grid_ensemble.control import Context, Orchestrator
 
 from orchestrators._policy import collect_once, ranked, require_verification_capacity, stress_regime, veto
+from orchestrators.line_relief import LineReliefAgent
+from grid_ensemble.agents.greedy_topology import GreedyTopologyAgent
 from orchestrators.ljn_battery import BatteryLJNAgent
-from orchestrators.r3_verify_commit import build as build_primary
 
 
 class RecoveryArbiter(Orchestrator):
@@ -36,5 +39,8 @@ class RecoveryArbiter(Orchestrator):
 
 
 def build(env: Environment) -> tuple[Orchestrator, list[GridAgent[BaseObservation, BaseAction]]]:
-    _, primary = build_primary(env)
-    return RecoveryArbiter(), [*primary, BatteryLJNAgent(env)]
+    # Fallback order: simulated greedy topology, LJN, then line relief; emergency veto last.
+    return RecoveryArbiter(), [
+        GreedyTopologyAgent(env.action_space), BatteryLJNAgent(env),
+        LineReliefAgent(env.action_space),
+    ]

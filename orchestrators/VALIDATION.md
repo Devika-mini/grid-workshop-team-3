@@ -1,5 +1,12 @@
 # R1–R4 implementation and validation
 
+> **Update (7drien, 15 Dec 2026):** R1–R4 now all pass on Linux / Python 3.12.
+> R3 was redesigned (see DECISIONS.md, third revision) and R4 now strictly
+> improves on it: R3 `game_over` at step 18, R4 truncated at 60 with 31
+> fallbacks. The sections below describe the earlier macOS run and its R4 blocker,
+> kept for the record. RT's answer is in `RT.md`; its check fails on the kit's
+> own seam file, as explained there.
+
 R1, R2 and R3 pass their prescribed rung checks. R4 implements verified switching
 but is **not complete under the brief's survival requirement**: R3 already reaches
 the 60-step cap, and R4 reaches the same cap. No evaluator, task brief, existing

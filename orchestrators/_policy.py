@@ -1,5 +1,7 @@
 """Shared routing, deterministic arbitration and emergency-veto rules."""
 
+from __future__ import annotations
+
 from collections.abc import Sequence
 from math import isfinite
 
