@@ -54,3 +54,11 @@ def load_config() -> Pair | None:
     if not url:
         return None
     return url, token, team
+def load_team() -> str:
+    """The configured team name: environment first, then `collector.json` and `.env`.
+
+    Unlike `load_config`, this works when only `COLLECTOR_TEAM` is set (no URL),
+    which is the whole student-side `.env` written by `make setup TEAM=team-N`.
+    """
+    file_values = {**_read_json_file(_JSON_FILE), **_read_env_file(_ENV_FILE)}
+    return os.environ.get("COLLECTOR_TEAM") or file_values.get("COLLECTOR_TEAM", "")

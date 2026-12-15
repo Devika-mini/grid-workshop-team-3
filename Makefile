@@ -26,8 +26,8 @@ dist: bundle-learner
 	uv run --locked python -m grid_ensemble.distribution
 .PHONY: setup
 setup:
-	@printf "COLLECTOR_URL=%s\nCOLLECTOR_TOKEN=%s\nCOLLECTOR_TEAM=%s\n" "$(COLLECTOR_URL)" "$(COLLECTOR_TOKEN)" "$(COLLECTOR_TEAM)" > .env
-	@echo "wrote .env (gitignored). Results post automatically; make rung ... --no-post opts out."
+	@printf "COLLECTOR_TEAM=%s\n" "$(TEAM)" > .env
+	@echo "wrote .env (gitignored). Results commit and push with each rung run; make rung ... --no-post opts out."
 
 .PHONY: doctor predict
 doctor:

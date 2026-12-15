@@ -25,7 +25,7 @@ The facilitator runbook holds the clock for the room. Treat these ranges as the 
 |---|---|---|---|
 | 0:00–0:15 | Watch the opener | — | — |
 | 0:15–0:23 | Setup: clone the team repo, run `make preflight`, send one prompt through each participant's coding agent | A passing preflight log and one agent reply per participant | A row for the team, with no rung yet |
-| 0:23 | R0: write the prediction, run the supplied agent, post one row | Prediction file, result file | R0 marked per team |
+| 0:23 | R0: write the prediction, run the supplied agent, push one row | Prediction file, result file | R0 marked per team |
 | 0:35 | Checkpoint 1 | — | Digests line up |
 | 0:38 | R1: build the regime router | `route` events | R1 marked per team |
 | 0:53 | Checkpoint 2 | — | Regime matches the brief's thresholds |
@@ -37,7 +37,7 @@ The facilitator runbook holds the clock for the room. Treat these ranges as the 
 | 1:50 | Debrief: read the board and their own traces | Three lessons, each tied to a step id | Final order; a hinted rung is shown as not mastered |
 | 1:58 | Close: two sentences on what they built and what to keep | Nothing new | Final order stays on screen |
 
-Before the session, once: run `make setup COLLECTOR_URL=http://<host>:<port> COLLECTOR_TOKEN=<your-team-token> COLLECTOR_TEAM=team-N` with the URL and token your instructor gives you. After that, every rung run posts its result and trace to the leaderboard automatically — you never export environment variables by hand.
+Before the session, once: run `make setup TEAM=team-N` with your team's number. After that, every rung run commits its result, trace and prediction to the repo and pushes your current branch — the leaderboard ingests from your team repo, and you never post anything over the network by hand.
 
 ## Tiers
 

@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 from grid_ensemble.eval.predictions import PredictionError, write_prediction
-from grid_ensemble.observability.config import load_config
+from grid_ensemble.observability.config import load_team
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -26,10 +26,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--note", default="")
     args = parser.parse_args(argv if argv is not None else sys.argv[1:])
 
-    config = load_config()
-    team = args.team or (config[2] if config else "")
+    team = args.team or load_team()
     if not team:
-        raise SystemExit("--team is required, or run `make setup` once with COLLECTOR_TEAM")
+        raise SystemExit("--team is required, or run `make setup TEAM=team-N` once")
 
     target = Path("eval/predictions") / f"{team}-{args.rung}.json"
     try:
