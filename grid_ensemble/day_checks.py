@@ -17,7 +17,9 @@ from grid_ensemble.rung_trace import steps_in
 def read_rt() -> bool:
     seam_path = SEAM_DIR / "trace.jsonl"
     seam = read_trace(seam_path)
-    tagged = all("scenario" in record for record in seam)
+    # A null-valued scenario key is the same as no field: the seam is a reading
+    # example (tasks/core/RT.md), not a record of the replayed chronic.
+    tagged = all(record.get("scenario") is not None for record in seam)
     if tagged:
         scenario, = scenarios_in(seam)
         events = tuple(scenario_events(seam, scenario))
