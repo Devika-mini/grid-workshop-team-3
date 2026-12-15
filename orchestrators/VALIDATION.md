@@ -4,8 +4,8 @@
 > R3 was redesigned (see DECISIONS.md, third revision) and R4 now strictly
 > improves on it: R3 `game_over` at step 18, R4 truncated at 60 with 31
 > fallbacks. The sections below describe the earlier macOS run and its R4 blocker,
-> kept for the record. RT's answer is in `RT.md`; its check fails on the kit's
-> own seam file, as explained there.
+> kept for the record. RT's answer is in `RT.md`; `make rung RT` passes on main
+> since the instructor's working baseline (#10).
 
 R1, R2 and R3 pass their prescribed rung checks. R4 implements verified switching
 but is **not complete under the brief's survival requirement**: R3 already reaches

@@ -15,6 +15,8 @@ along the chronic, and a do-nothing policy that is safe at step 78 does nothing 
 for the rising flows that follow. A pass is a one-step feasibility claim, not a promise
 of survival.
 
-**Check status.** `make rung RT` exits 1 with the kit's files as shipped: the seam has a
-`scenario` key whose value is `null`, so the check treats it as tagged and compares it
-to the replay prefix, which cannot match a synthetic example. The checks were not edited.
+**Check status.** `make rung RT` passes on main after the instructor's working baseline
+(#10, see `WORKING-BASELINE.md`). That baseline treats a null `scenario` as untagged and
+strips the null keys from the seam. An earlier version of this note said the check could not
+pass; that was written on a branch cut before the baseline landed. RT is recorded as
+hinted on the board.
