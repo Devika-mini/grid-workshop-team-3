@@ -60,3 +60,21 @@ only those unused zero-valued alert coordinates in temporary copies, leaving
 the shipped policy, assets, labels and evaluator unchanged. Prediction: the
 adapter will initialize LJN, and R4 should demonstrate verified switching, but
 its strict survival check may remain blocked by the R3 cap.
+
+## Third revision: R3/R4 comparison (7drien)
+
+The previous R3 survived the 60-step cap, so R4 could not strictly improve on it. Any
+R3 that keeps to the rules also reached 60 with greedy topology alone. The rung's
+lesson (see RT) is that a one-step verify `PASS` does not make a change good. R3 now
+shows that failure directly.
+
+- R3 rule: four naive topology samplers each propose a seeded-random candidate, with
+  confidence set by sampler rank. Verify each, then commit the highest-confidence passing
+  proposal; veto rules unchanged.
+- R3 failure evidence: commits are all verified, yet the grid reaches `game_over` (step 18).
+- R4 rule: try greedy topology (simulated), then LJN, then line relief, in that order.
+  Record a `fallback` when a later proposal replaces a rejected one. Veto only if
+  no-change was not rejected.
+- R4 failure evidence: no `fallback` event, a commit that does not match a passing
+  verify, or no more steps survived than R3.
+- Result: R3 game_over at step 18; R4 truncated at the 60-step cap with 31 fallbacks.
