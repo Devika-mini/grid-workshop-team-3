@@ -6,12 +6,11 @@ from grid2op.Action import BaseAction
 from grid2op.Environment import Environment
 from grid2op.Observation import BaseObservation
 
-from grid_ensemble.agents.greedy_topology import GreedyTopologyAgent
 from grid_ensemble.contract import GridAgent
 from grid_ensemble.control import Context, Orchestrator
 
 from orchestrators._policy import collect_once, ranked, require_verification_capacity, stress_regime, veto
-from orchestrators.line_relief import LineReliefAgent
+from orchestrators.topology_sampler import sampler_pool
 
 
 class VerifiedArbiter(Orchestrator):
@@ -28,4 +27,4 @@ class VerifiedArbiter(Orchestrator):
 
 
 def build(env: Environment) -> tuple[Orchestrator, list[GridAgent[BaseObservation, BaseAction]]]:
-    return VerifiedArbiter(), [LineReliefAgent(env.action_space), GreedyTopologyAgent(env.action_space)]
+    return VerifiedArbiter(), sampler_pool(env.action_space)
