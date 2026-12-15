@@ -1,5 +1,7 @@
 """R4: replace rejected first choices with verified recovery proposals."""
 
+from __future__ import annotations
+
 from grid2op.Action import BaseAction
 from grid2op.Environment import Environment
 from grid2op.Observation import BaseObservation

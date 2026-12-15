@@ -1,5 +1,7 @@
 """R3: separate confidence from feasibility by verifying every proposal."""
 
+from __future__ import annotations
+
 from grid2op.Action import BaseAction
 from grid2op.Environment import Environment
 from grid2op.Observation import BaseObservation

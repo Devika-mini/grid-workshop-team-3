@@ -1,5 +1,7 @@
 """Run the shipped LJN policy with the battery's alert-free action space."""
 
+from __future__ import annotations
+
 from pathlib import Path
 from tempfile import TemporaryDirectory
 

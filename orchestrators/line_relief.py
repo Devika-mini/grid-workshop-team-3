@@ -1,5 +1,7 @@
 """A simple line-switching policy to compare with topology search and recovery."""
 
+from __future__ import annotations
+
 import numpy as np
 from grid2op.Action import ActionSpace, BaseAction
 from grid2op.Observation import BaseObservation

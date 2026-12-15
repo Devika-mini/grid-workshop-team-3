@@ -1,5 +1,7 @@
 """R2: choose one of several proposals by confidence and stable agent order."""
 
+from __future__ import annotations
+
 from grid2op.Action import BaseAction
 from grid2op.Environment import Environment
 from grid2op.Observation import BaseObservation
