@@ -1,0 +1,26 @@
+{
+  "2035-01-15_8": {
+    "outcome": "game_over",
+    "steps": 93,
+    "total_steps": 2017,
+    "raw": -100.0,
+    "reference_raw": -100.0,
+    "score": 0.0
+  },
+  "2035-01-15_9": {
+    "outcome": "game_over",
+    "steps": 209,
+    "total_steps": 2017,
+    "raw": -100.0,
+    "reference_raw": -100.0,
+    "score": 0.0
+  },
+  "2035-01-15_10": {
+    "outcome": "game_over",
+    "steps": 108,
+    "total_steps": 2017,
+    "raw": -100.0,
+    "reference_raw": -100.0,
+    "score": 0.0
+  }
+}

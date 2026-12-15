@@ -1,0 +1,19 @@
+{
+  "team": "team-3",
+  "rung": "single",
+  "strategy": "SingleAgentRunner",
+  "agent_ids": [
+    "do_nothing"
+  ],
+  "battery_id": "dev",
+  "manifest_digest": "6f225f251f6f88b1e9df09f3e0c12e2e990076fd87ed8f1a80b82d9ec159e046",
+  "prediction_digest": "5aa44dbf883e782d6587945b3b817da71c0bfebd496bd68b7a529f7441861236",
+  "mean": 0.0,
+  "worst": 0.0,
+  "per_scenario": {
+    "2035-01-15_8": 0.0,
+    "2035-01-15_9": 0.0,
+    "2035-01-15_10": 0.0
+  },
+  "created_at": "2026-12-15T09:44:23Z"
+}
