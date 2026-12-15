@@ -27,9 +27,8 @@ uses the small grid bundled with grid2op; rung checks use the battery.
 3. Branch as `<actor>/<task-slug>` (for example `teamN/r2-arbiter`),
    run `bash checks/check-discipline.sh` before pushing,
    open a pull request into `main`, merge with a `(#N)` reference.
-4. Run `make setup COLLECTOR_URL=… COLLECTOR_TOKEN=… COLLECTOR_TEAM=team-N`
-   once with the values from the instructor; scored runs then post to the
-   leaderboard automatically.
+4. Run `make setup TEAM=team-3` once. Every rung run commits and pushes its
+   result, trace and prediction to this repo; the leaderboard ingests from it.
 
 Details: [DISCIPLINE.md](DISCIPLINE.md) · [STARTER.md](STARTER.md) ·
 [INSTALL-MEASUREMENTS.md](INSTALL-MEASUREMENTS.md) · [NOTICE](NOTICE)
